@@ -1,0 +1,141 @@
+Moonboard Safety Simulation Web App — Specification
+1. Objective
+
+Develop a local web application (localhost) that evaluates the structural safety of a mini or full MoonBoard construction using real-time static and dynamic simulation.
+
+The application must:
+
+Accept configurable structural parameters
+Perform on-the-fly physics-based simulations
+Provide visual feedback and safety recommendations
+Support multi-language UI (Greek default, English, German)
+2. Core Features
+2.1 Simulation Engine
+Embedded simulation module supporting:
+Static analysis (load distribution, stress, deformation)
+Dynamic analysis (impact forces from climber movement)
+Adjustable user weight parameter
+Real-time recomputation on parameter changes
+Output:
+Safety factor
+Stress thresholds
+Failure risk indicators
+2.2 User Inputs (Configurable Parameters)
+Structural Parameters
+Number of support beams
+Beam dimensions (width × height)
+Beam spacing
+Material properties (default: construction wood)
+Geometry Parameters
+Ceiling height
+Wall tilt angle
+Kickboard height
+Wall width and height
+Mounting Configuration
+Kickboard:
+Default: fixed to ground
+Tilted wall:
+Fixed to ceiling
+Default: 4 equally spaced studs
+Load Parameters
+User weight (adjustable)
+Optional dynamic load multiplier
+2.3 Default Configuration
+Language: Greek
+Units: Metric (mm, kg)
+Beam size: 45 × 95 mm
+Kickboard height: 150 mm
+Stud configuration: 4 vertical studs (45 × 95 mm), equally spaced
+Kickboard fixed to ground
+Wall fixed to ceiling
+3. User Interface Layout
+3.1 Overall Layout
+
+Three-panel responsive layout:
+
+Left Sidebar (Inputs)
+Parameter controls (form inputs, sliders, dropdowns)
+Real-time updates
+Unit toggle (Metric / Imperial)
+Language selector
+Right Top Panel (≈ 66% height)
+3D visualization of the structure:
+Rotatable
+Zoomable
+Reset view button
+Predefined viewpoints (front, side, top, isometric)
+Right Bottom Panel (≈ 33% height)
+Simulation output:
+Safety score (visual indicator)
+Stress distribution summary
+Warnings / failure risks
+Design recommendations
+4. 3D Visualization
+Render structural model dynamically based on inputs
+Highlight:
+Load-bearing elements
+Stress concentration areas (color-coded)
+Smooth interaction (WebGL-based)
+5. Data Persistence
+Store user configurations in browser local storage
+Automatically reload last session on startup
+6. Internationalization (i18n)
+
+Supported languages:
+
+Greek (default)
+English
+German
+
+Requirements:
+
+All UI labels translatable
+Dynamic switching without reload
+7. Units System
+Metric (default): mm, kg
+Imperial: inches, lbs
+Automatic conversion between systems
+8. Technical Requirements
+8.1 Frontend
+Framework: React (preferred) or equivalent
+State management: lightweight (e.g., Zustand, Redux Toolkit)
+3D Rendering: Three.js or similar
+8.2 Simulation Engine
+Option A: JavaScript physics engine (e.g., custom or lightweight)
+Option B: WebAssembly module for performance-critical calculations
+8.3 Performance
+Real-time updates (<200ms recompute target)
+Efficient recalculation (only affected components)
+9. Output & Recommendations
+9.1 Simulation Results
+Safety factor (numeric + color-coded)
+Maximum stress vs allowable stress
+Deflection estimates
+9.2 Recommendations
+Increase beam size
+Add/remove supports
+Adjust spacing
+Reinforcement suggestions
+10. Extensibility Considerations
+Modular simulation engine
+Support for additional materials (steel, hybrid)
+Future export (PDF report, JSON config)
+11. Deliverables
+Fully functional localhost web app
+Modular codebase
+Clear separation of:
+UI
+Simulation logic
+Data persistence
+Documentation (README)
+12. Acceptance Criteria
+Real-time simulation updates when inputs change
+Accurate unit conversion
+Smooth 3D interaction
+Persistent user data across sessions
+Fully functional multilingual interface
+13. Optional Enhancements
+Preset templates (Mini / Full MoonBoard)
+Load case scenarios
+Export/import configurations
+Advanced visualization (force vectors, deformation animation)
