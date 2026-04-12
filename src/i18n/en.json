@@ -1,0 +1,104 @@
+{
+  "app": {
+    "title": "MoonBoard Safety Simulation"
+  },
+  "presets": {
+    "label": "Preset Configuration",
+    "mini40": "Mini MoonBoard 40°",
+    "standard40": "Standard MoonBoard 40°",
+    "standard25": "Standard MoonBoard 25°",
+    "custom": "Custom"
+  },
+  "sidebar": {
+    "beams": "Beams",
+    "beamCount": "Number of Beams",
+    "beamWidth": "Beam Width",
+    "beamHeight": "Beam Height",
+    "beamSpacing": "Beam Spacing",
+    "geometry": "Geometry",
+    "ceilingHeight": "Ceiling Height",
+    "wallTiltAngle": "Wall Tilt Angle",
+    "kickboardHeight": "Kickboard Height",
+    "wallWidth": "Wall Width",
+    "material": "Material",
+    "connections": "Connections",
+    "ceilingMount": "Ceiling Mount",
+    "ceilingMountCount": "Bolts per Beam",
+    "ceilingMountDiameter": "Bolt Diameter",
+    "kickboardMount": "Kickboard Mount",
+    "load": "Load",
+    "climberWeight": "Climber Weight",
+    "dynamicMultiplier": "Dynamic Multiplier"
+  },
+  "mountTypes": {
+    "bolt": "Bolt",
+    "lag_screw": "Lag Screw",
+    "through_bolt": "Through-Bolt",
+    "angle_bracket": "Angle Bracket"
+  },
+  "materials": {
+    "softwood": "Softwood (Pine/Spruce)",
+    "hardwood": "Hardwood (Oak)",
+    "lvl": "LVL (Laminated Veneer)",
+    "plywood": "Plywood (Structural)",
+    "steel_tube": "Steel (Structural Tube)",
+    "steel_angle": "Steel (Angle Iron)"
+  },
+  "results": {
+    "title": "Simulation Results",
+    "safetyScore": "Safety Score",
+    "safetyFactor": "Safety Factor",
+    "maxStress": "Max Stress",
+    "allowableStress": "Allowable Stress",
+    "maxDeflection": "Max Deflection",
+    "failureModes": "Failure Modes",
+    "recommendations": "Recommendations",
+    "status": {
+      "safe": "Structure is safe",
+      "marginal": "Marginal — consider improvements",
+      "unsafe": "Unsafe — modifications required"
+    }
+  },
+  "failureModes": {
+    "beam_bending": "Beam bending failure",
+    "beam_shear": "Beam shear failure",
+    "excessive_deflection": "Excessive deflection",
+    "bolt_pullout": "Bolt pull-out at {{location}}",
+    "bolt_shear": "Bolt shear failure at {{location}}",
+    "bearing_failure": "Bearing failure at {{location}}",
+    "kickboard_buckling": "Kickboard buckling"
+  },
+  "recommendations": {
+    "increase_beam_height": "Increase beam height from {{current}}mm to {{suggested}}mm (+{{improvement}}% bending strength)",
+    "increase_beam_count": "Add beam ({{current}} → {{suggested}}) for +{{improvement}}% load distribution",
+    "upgrade_ceiling_bolts": "Use {{suggested}} instead of {{current}} at ceiling (+{{improvement}}% pull-out resistance)",
+    "increase_bolt_diameter": "Increase bolt diameter from {{current}}mm to {{suggested}}mm (+{{improvement}}% shear capacity)",
+    "increase_bolt_count": "Add bolts per beam ({{current}} → {{suggested}}) for +{{improvement}}% connection strength",
+    "reduce_tilt_angle": "Reduce wall angle from {{current}}° to {{suggested}}° to decrease bending load by {{improvement}}%",
+    "adjust_spacing": "Adjust beam spacing to {{suggested}}mm for more even load distribution"
+  },
+  "units": {
+    "metric": "mm / kg",
+    "imperial": "in / lbs",
+    "mm": "mm",
+    "in": "in",
+    "kg": "kg",
+    "lbs": "lbs",
+    "mpa": "MPa",
+    "psi": "psi",
+    "degrees": "°"
+  },
+  "views": {
+    "structural": "Structural",
+    "realistic": "Realistic",
+    "front": "Front",
+    "side": "Side",
+    "top": "Top",
+    "isometric": "3D",
+    "reset": "Reset"
+  },
+  "locations": {
+    "ceiling": "ceiling",
+    "kickboard": "kickboard"
+  }
+}

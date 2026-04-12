@@ -1,0 +1,104 @@
+{
+  "app": {
+    "title": "MoonBoard Sicherheitssimulation"
+  },
+  "presets": {
+    "label": "Voreinstellung",
+    "mini40": "Mini MoonBoard 40°",
+    "standard40": "Standard MoonBoard 40°",
+    "standard25": "Standard MoonBoard 25°",
+    "custom": "Benutzerdefiniert"
+  },
+  "sidebar": {
+    "beams": "Balken",
+    "beamCount": "Anzahl der Balken",
+    "beamWidth": "Balkenbreite",
+    "beamHeight": "Balkenhöhe",
+    "beamSpacing": "Balkenabstand",
+    "geometry": "Geometrie",
+    "ceilingHeight": "Deckenhöhe",
+    "wallTiltAngle": "Wandneigung",
+    "kickboardHeight": "Sockelleistenhöhe",
+    "wallWidth": "Wandbreite",
+    "material": "Material",
+    "connections": "Verbindungen",
+    "ceilingMount": "Deckenbefestigung",
+    "ceilingMountCount": "Schrauben pro Balken",
+    "ceilingMountDiameter": "Schraubendurchmesser",
+    "kickboardMount": "Sockelbefestigung",
+    "load": "Last",
+    "climberWeight": "Kletterergewicht",
+    "dynamicMultiplier": "Dynamischer Multiplikator"
+  },
+  "mountTypes": {
+    "bolt": "Schraube",
+    "lag_screw": "Ankerschraube",
+    "through_bolt": "Durchgangsschraube",
+    "angle_bracket": "Winkelkonsole"
+  },
+  "materials": {
+    "softwood": "Weichholz (Kiefer/Fichte)",
+    "hardwood": "Hartholz (Eiche)",
+    "lvl": "LVL (Furnierschichtholz)",
+    "plywood": "Sperrholz (Konstruktion)",
+    "steel_tube": "Stahl (Konstruktionsrohr)",
+    "steel_angle": "Stahl (Winkelstahl)"
+  },
+  "results": {
+    "title": "Simulationsergebnisse",
+    "safetyScore": "Sicherheitsbewertung",
+    "safetyFactor": "Sicherheitsfaktor",
+    "maxStress": "Maximale Spannung",
+    "allowableStress": "Zulässige Spannung",
+    "maxDeflection": "Maximale Durchbiegung",
+    "failureModes": "Versagensmodi",
+    "recommendations": "Empfehlungen",
+    "status": {
+      "safe": "Konstruktion ist sicher",
+      "marginal": "Grenzwertig — Verbesserungen prüfen",
+      "unsafe": "Unsicher — Änderungen erforderlich"
+    }
+  },
+  "failureModes": {
+    "beam_bending": "Biegeversagen des Balkens",
+    "beam_shear": "Schubversagen des Balkens",
+    "excessive_deflection": "Übermäßige Durchbiegung",
+    "bolt_pullout": "Schraubenauszug an der {{location}}",
+    "bolt_shear": "Schraubenscherversagen an der {{location}}",
+    "bearing_failure": "Lochleibungsversagen an der {{location}}",
+    "kickboard_buckling": "Sockelknicken"
+  },
+  "recommendations": {
+    "increase_beam_height": "Balkenhöhe von {{current}}mm auf {{suggested}}mm erhöhen (+{{improvement}}% Biegefestigkeit)",
+    "increase_beam_count": "Balken hinzufügen ({{current}} → {{suggested}}) für +{{improvement}}% Lastverteilung",
+    "upgrade_ceiling_bolts": "{{suggested}} statt {{current}} an der Decke verwenden (+{{improvement}}% Auszugswiderstand)",
+    "increase_bolt_diameter": "Schraubendurchmesser von {{current}}mm auf {{suggested}}mm erhöhen (+{{improvement}}% Scherfestigkeit)",
+    "increase_bolt_count": "Schrauben pro Balken erhöhen ({{current}} → {{suggested}}) für +{{improvement}}% Verbindungsfestigkeit",
+    "reduce_tilt_angle": "Wandwinkel von {{current}}° auf {{suggested}}° reduzieren, um Biegelast um {{improvement}}% zu senken",
+    "adjust_spacing": "Balkenabstand auf {{suggested}}mm anpassen für gleichmäßigere Lastverteilung"
+  },
+  "units": {
+    "metric": "mm / kg",
+    "imperial": "in / lbs",
+    "mm": "mm",
+    "in": "in",
+    "kg": "kg",
+    "lbs": "lbs",
+    "mpa": "MPa",
+    "psi": "psi",
+    "degrees": "°"
+  },
+  "views": {
+    "structural": "Struktur",
+    "realistic": "Realistisch",
+    "front": "Vorne",
+    "side": "Seite",
+    "top": "Oben",
+    "isometric": "3D",
+    "reset": "Zurücksetzen"
+  },
+  "locations": {
+    "ceiling": "Decke",
+    "kickboard": "Sockelleiste"
+  }
+}

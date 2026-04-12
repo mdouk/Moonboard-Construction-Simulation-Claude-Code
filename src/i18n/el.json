@@ -1,0 +1,104 @@
+{
+  "app": {
+    "title": "Προσομοίωση Ασφάλειας MoonBoard"
+  },
+  "presets": {
+    "label": "Προεπιλεγμένη Διαμόρφωση",
+    "mini40": "Mini MoonBoard 40°",
+    "standard40": "Standard MoonBoard 40°",
+    "standard25": "Standard MoonBoard 25°",
+    "custom": "Προσαρμοσμένο"
+  },
+  "sidebar": {
+    "beams": "Δοκοί",
+    "beamCount": "Αριθμός Δοκών",
+    "beamWidth": "Πλάτος Δοκού",
+    "beamHeight": "Ύψος Δοκού",
+    "beamSpacing": "Απόσταση Δοκών",
+    "geometry": "Γεωμετρία",
+    "ceilingHeight": "Ύψος Οροφής",
+    "wallTiltAngle": "Γωνία Κλίσης",
+    "kickboardHeight": "Ύψος Σοβατεπί",
+    "wallWidth": "Πλάτος Τοίχου",
+    "material": "Υλικό",
+    "connections": "Συνδέσεις",
+    "ceilingMount": "Στήριξη Οροφής",
+    "ceilingMountCount": "Βίδες ανά Δοκό",
+    "ceilingMountDiameter": "Διάμετρος Βίδας",
+    "kickboardMount": "Στήριξη Σοβατεπί",
+    "load": "Φορτίο",
+    "climberWeight": "Βάρος Αναρριχητή",
+    "dynamicMultiplier": "Δυναμικός Πολλαπλασιαστής"
+  },
+  "mountTypes": {
+    "bolt": "Μπουλόνι",
+    "lag_screw": "Βίδα Αγκύρωσης",
+    "through_bolt": "Διαμπερές Μπουλόνι",
+    "angle_bracket": "Γωνία Στήριξης"
+  },
+  "materials": {
+    "softwood": "Μαλακό Ξύλο (Πεύκο/Ερυθρελάτη)",
+    "hardwood": "Σκληρό Ξύλο (Δρυς)",
+    "lvl": "LVL (Στρωματοποιημένος Καπλαμάς)",
+    "plywood": "Κόντρα Πλακέ (Δομικό)",
+    "steel_tube": "Χάλυβας (Δομικός Σωλήνας)",
+    "steel_angle": "Χάλυβας (Γωνιακό Προφίλ)"
+  },
+  "results": {
+    "title": "Αποτελέσματα Προσομοίωσης",
+    "safetyScore": "Βαθμολογία Ασφάλειας",
+    "safetyFactor": "Συντελεστής Ασφάλειας",
+    "maxStress": "Μέγιστη Τάση",
+    "allowableStress": "Επιτρεπόμενη Τάση",
+    "maxDeflection": "Μέγιστη Βέλος Κάμψης",
+    "failureModes": "Τρόποι Αστοχίας",
+    "recommendations": "Συστάσεις",
+    "status": {
+      "safe": "Η κατασκευή είναι ασφαλής",
+      "marginal": "Οριακή — εξετάστε βελτιώσεις",
+      "unsafe": "Μη ασφαλής — απαιτούνται τροποποιήσεις"
+    }
+  },
+  "failureModes": {
+    "beam_bending": "Αστοχία κάμψης δοκού",
+    "beam_shear": "Αστοχία διάτμησης δοκού",
+    "excessive_deflection": "Υπερβολική παραμόρφωση",
+    "bolt_pullout": "Εξόλκευση βίδας στο {{location}}",
+    "bolt_shear": "Αστοχία διάτμησης βίδας στο {{location}}",
+    "bearing_failure": "Αστοχία αντοχής σε σύνθλιψη στο {{location}}",
+    "kickboard_buckling": "Λυγισμός σοβατεπί"
+  },
+  "recommendations": {
+    "increase_beam_height": "Αυξήστε το ύψος δοκού από {{current}}mm σε {{suggested}}mm (+{{improvement}}% αντοχή κάμψης)",
+    "increase_beam_count": "Προσθέστε δοκό ({{current}} → {{suggested}}) για +{{improvement}}% κατανομή φορτίου",
+    "upgrade_ceiling_bolts": "Χρησιμοποιήστε {{suggested}} αντί {{current}} στην οροφή (+{{improvement}}% αντοχή εξόλκευσης)",
+    "increase_bolt_diameter": "Αυξήστε τη διάμετρο βίδας από {{current}}mm σε {{suggested}}mm (+{{improvement}}% αντοχή διάτμησης)",
+    "increase_bolt_count": "Προσθέστε βίδες ανά δοκό ({{current}} → {{suggested}}) για +{{improvement}}% αντοχή σύνδεσης",
+    "reduce_tilt_angle": "Μειώστε τη γωνία τοίχου από {{current}}° σε {{suggested}}° για μείωση φορτίου κάμψης κατά {{improvement}}%",
+    "adjust_spacing": "Ρυθμίστε την απόσταση δοκών σε {{suggested}}mm για πιο ομοιόμορφη κατανομή φορτίου"
+  },
+  "units": {
+    "metric": "mm / kg",
+    "imperial": "in / lbs",
+    "mm": "mm",
+    "in": "in",
+    "kg": "kg",
+    "lbs": "lbs",
+    "mpa": "MPa",
+    "psi": "psi",
+    "degrees": "°"
+  },
+  "views": {
+    "structural": "Δομικό",
+    "realistic": "Ρεαλιστικό",
+    "front": "Μπροστά",
+    "side": "Πλάι",
+    "top": "Πάνω",
+    "isometric": "3D",
+    "reset": "Επαναφορά"
+  },
+  "locations": {
+    "ceiling": "οροφή",
+    "kickboard": "σοβατεπί"
+  }
+}
