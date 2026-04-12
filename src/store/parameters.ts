@@ -1,8 +1,16 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { SimulationInput, UnitSystem, CeilingMountType, KickboardMountType } from '@/simulation/types';
+import type { SimulationInput, UnitSystem } from '@/simulation/types';
 import { PRESETS } from '@/simulation/types';
 import { getDefaultMaterial } from '@/simulation/materials';
+
+// Fields that affect structural analysis — only these trigger recomputation
+export const PHYSICS_FIELDS: (keyof SimulationInput)[] = [
+  'beamCount', 'beamWidth', 'beamHeight', 'beamSpacing',
+  'ceilingHeight', 'wallTiltAngle', 'kickboardHeight', 'wallWidth',
+  'material', 'ceilingMountType', 'ceilingMountCount', 'ceilingMountDiameter',
+  'kickboardMountType', 'climberWeight', 'dynamicMultiplier',
+];
 
 interface ParametersState {
   input: SimulationInput;
@@ -28,7 +36,6 @@ const defaultInput: SimulationInput = {
   wallTiltAngle: defaultPreset.wallTiltAngle,
   kickboardHeight: defaultPreset.kickboardHeight,
   wallWidth: defaultPreset.wallWidth,
-  wallHeight: defaultPreset.ceilingHeight - defaultPreset.kickboardHeight,
   material: defaultMaterial,
   ceilingMountType: 'lag_screw',
   ceilingMountCount: 2,
@@ -48,17 +55,7 @@ export const useParametersStore = create<ParametersState>()(
 
       setParameter: (key, value) =>
         set((state) => ({
-          input: {
-            ...state.input,
-            [key]: value,
-            ...(key === 'ceilingHeight' || key === 'kickboardHeight'
-              ? {
-                  wallHeight:
-                    (key === 'ceilingHeight' ? (value as number) : state.input.ceilingHeight) -
-                    (key === 'kickboardHeight' ? (value as number) : state.input.kickboardHeight),
-                }
-              : {}),
-          },
+          input: { ...state.input, [key]: value },
           activePreset: 'custom',
         })),
 
@@ -76,7 +73,6 @@ export const useParametersStore = create<ParametersState>()(
             wallTiltAngle: preset.wallTiltAngle,
             kickboardHeight: preset.kickboardHeight,
             wallWidth: preset.wallWidth,
-            wallHeight: preset.ceilingHeight - preset.kickboardHeight,
           },
           activePreset: presetId,
         }));

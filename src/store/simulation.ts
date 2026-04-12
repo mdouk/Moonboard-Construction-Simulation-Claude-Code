@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import type { SimulationResult, WorkerRequest, WorkerResponse } from '@/simulation/types';
-import { useParametersStore } from './parameters';
+import type { SimulationResult, WorkerRequest, WorkerResponse, SimulationInput } from '@/simulation/types';
+import { useParametersStore, PHYSICS_FIELDS } from './parameters';
 
 interface SimulationState {
   result: SimulationResult | null;
@@ -26,6 +26,7 @@ export const useSimulationStore = create<SimulationState>()((set) => ({
 
 let worker: Worker | null = null;
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+let currentRequestId = 0;
 
 export function initWorker(): void {
   if (worker) return;
@@ -36,6 +37,9 @@ export function initWorker(): void {
 
   worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
     const data = event.data;
+    // Discard stale responses
+    if (data.requestId < currentRequestId) return;
+
     if (data.type === 'result') {
       useSimulationStore.getState().setResult(data.result);
     } else if (data.type === 'error') {
@@ -54,10 +58,35 @@ export function requestSimulation(): void {
   if (debounceTimer) clearTimeout(debounceTimer);
 
   debounceTimer = setTimeout(() => {
+    currentRequestId++;
     const { input } = useParametersStore.getState();
     useSimulationStore.getState().setRunning(true);
 
-    const message: WorkerRequest = { type: 'simulate', input };
+    const message: WorkerRequest = {
+      type: 'simulate',
+      requestId: currentRequestId,
+      input,
+    };
     worker!.postMessage(message);
   }, 150);
+}
+
+/**
+ * Subscribe only to physics-affecting field changes.
+ * Returns unsubscribe function.
+ */
+export function subscribePhysicsChanges(): () => void {
+  let prevInput: SimulationInput = useParametersStore.getState().input;
+
+  return useParametersStore.subscribe((state) => {
+    const newInput = state.input;
+    // Check if any physics field changed
+    const changed = PHYSICS_FIELDS.some(
+      (field) => prevInput[field] !== newInput[field],
+    );
+    if (changed) {
+      prevInput = newInput;
+      requestSimulation();
+    }
+  });
 }
